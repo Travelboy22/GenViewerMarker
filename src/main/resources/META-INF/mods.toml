@@ -1,5 +1,5 @@
 modLoader="javafml"
-loaderVersion="[4,)"
+loaderVersion="[47,)"
 license="MIT"
 
 [[mods]]
@@ -11,26 +11,23 @@ description='''Shows where you are on the TFC GenViewer world viewer: an arrow a
 # Client only: lets clients with or without it join any server
 displayTest="IGNORE_ALL_VERSION"
 
-[[mixins]]
-config="genviewermarker.mixins.json"
+[[dependencies.genviewermarker]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="CLIENT"
 
 [[dependencies.genviewermarker]]
-modId="neoforge"
-type="required"
-versionRange="[21.1.0,)"
-ordering="NONE"
-side="CLIENT"
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="CLIENT"
 
 [[dependencies.genviewermarker]]
-modId="minecraft"
-type="required"
-versionRange="[1.21.1]"
-ordering="NONE"
-side="CLIENT"
-
-[[dependencies.genviewermarker]]
-modId="tfcgenviewer"
-type="required"
-versionRange="[2.1.2,)"
-ordering="AFTER"
-side="CLIENT"
+    modId="tfcgenviewer"
+    mandatory=true
+    versionRange="[1.5.1,)"
+    ordering="AFTER"
+    side="CLIENT"

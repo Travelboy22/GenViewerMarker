@@ -69,7 +69,7 @@ public final class PlayerMarker {
 
     private static void quad(VertexConsumer buffer, Matrix4f matrix, float[] points, int argb) {
         for (int i = 0; i < 8; i += 2) {
-            buffer.addVertex(matrix, points[i], points[i + 1], 0).setColor(argb);
+            buffer.vertex(matrix, points[i], points[i + 1], 0).color(argb).endVertex();
         }
     }
 }

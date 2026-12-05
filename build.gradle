@@ -1,13 +1,13 @@
 plugins {
     id 'java-library'
-    id 'net.neoforged.moddev' version '2.0.149'
+    id 'net.neoforged.moddev.legacyforge' version '2.0.149'
 }
 
 version = "${mod_version}+${minecraft_version}"
 group = 'dev.travelboy.genviewermarker'
 base.archivesName = mod_id
 
-java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 sourceSets {
     // Dev-only helpers (a /gvmopen client command for the test bridge); never part of the mod jar.
@@ -17,27 +17,8 @@ sourceSets {
     }
 }
 
-repositories {
-    exclusiveContent {
-        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
-        filter { includeGroup 'maven.modrinth' }
-    }
-}
-
-dependencies {
-    // TFC GenViewer (the screen this add-on draws on) and TerraFirmaCraft (GenViewer needs it).
-    // Compile against them, and load them in the dev runs; the mod jar bundles neither.
-    compileOnly files(genviewer_jar)
-    runtimeOnly files(genviewer_jar)
-    compileOnly "maven.modrinth:terrafirmacraft:${tfc_version}"
-    runtimeOnly "maven.modrinth:terrafirmacraft:${tfc_version}"
-    runtimeOnly "maven.modrinth:patchouli:${patchouli_version}"
-    devCompileOnly files(genviewer_jar)
-    devCompileOnly "maven.modrinth:terrafirmacraft:${tfc_version}"
-}
-
-neoForge {
-    version = project.neo_version
+legacyForge {
+    version = project.forge_version
     addModdingDependenciesTo sourceSets.dev
 
     runs {
@@ -47,19 +28,49 @@ neoForge {
     }
 
     mods {
-        "${mod_id}" {
-            sourceSet sourceSets.main
-        }
-        genviewermarker_dev {
-            sourceSet sourceSets.dev
-        }
+        "${mod_id}" { sourceSet sourceSets.main }
+        genviewermarker_dev { sourceSet sourceSets.dev }
     }
 }
 
-tasks.named('processResources', ProcessResources).configure {
+mixin {
+    add sourceSets.main, "${mod_id}.refmap.json"
+    config "${mod_id}.mixins.json"
+}
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+    maven {
+        name = 'BlameJared'
+        url = 'https://maven.blamejared.com/'
+        content { includeGroup 'vazkii.patchouli' }
+    }
+}
+
+dependencies {
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    // TFC GenViewer (the screen this add-on draws on) and TerraFirmaCraft (GenViewer needs it).
+    // Compile against them, and load them in the dev runs; the mod jar bundles neither.
+    modCompileOnly "maven.modrinth:tfcgenviewer:${genviewer_version}"
+    modRuntimeOnly "maven.modrinth:tfcgenviewer:${genviewer_version}"
+    modCompileOnly "maven.modrinth:terrafirmacraft:${tfc_version}"
+    modRuntimeOnly "maven.modrinth:terrafirmacraft:${tfc_version}"
+    modRuntimeOnly "vazkii.patchouli:Patchouli:1.20.1-85-FORGE"
+}
+
+jar {
+    manifest {
+        attributes('Implementation-Version': project.version, 'MixinConfigs': "${mod_id}.mixins.json")
+    }
+}
+
+processResources {
     def props = [mod_version: mod_version]
     inputs.properties props
-    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+    filesMatching('META-INF/mods.toml') { expand props }
 }
 
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
