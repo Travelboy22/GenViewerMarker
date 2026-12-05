@@ -1,3 +1,13 @@
 {
-  "genviewermarker.position": "You: %s, %s, %s"
+  "genviewermarker.position": "You: %s, %s, %s",
+  "genviewermarker.position_xz": "You: %s, %s",
+  "genviewermarker.facing": "Facing %s",
+  "genviewermarker.direction.north": "North",
+  "genviewermarker.direction.north_east": "North-East",
+  "genviewermarker.direction.east": "East",
+  "genviewermarker.direction.south_east": "South-East",
+  "genviewermarker.direction.south": "South",
+  "genviewermarker.direction.south_west": "South-West",
+  "genviewermarker.direction.west": "West",
+  "genviewermarker.direction.north_west": "North-West"
 }

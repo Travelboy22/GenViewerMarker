@@ -10,7 +10,7 @@ import com.notenoughmail.tfcgenviewer.screen.ViewWorldScreen;
 import com.notenoughmail.tfcgenviewer.util.custom.PreviewPane;
 import com.notenoughmail.tfcgenviewer.util.preview.PreviewInfo;
 
-import dev.travelboy.genviewermarker.PlayerMarker;
+import dev.travelboy.genviewermarker.MarkerRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -18,11 +18,19 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 
 /**
- * Adds the player's marker to GenViewer's preview pane.
+ * Hooks {@link MarkerRenderer} into GenViewer's preview pane, the widget that shows the map image.
+ * <p>
+ * GenViewer has no API for drawing on the map, so this mixin keeps what the renderer needs: the pane's current
+ * {@link PreviewInfo} (set by {@code setInfo}: the top left block, the size in 128-block grid cells, and whether it is a
+ * finished preview rather than the loading throbber or an error) and draws after the pane itself in
+ * {@code renderWidget}. The hover tooltip GenViewer draws there is deferred, so it still draws on top.
  * <p>
  * The in-game viewer ({@link ViewWorldScreen}) always previews the level the player was in when it
  * opened, so the pane remembers that dimension when it is created and draws only while the player
  * is still there. The world-creation preview is made with no level loaded, so it never gets a marker.
+ * <p>
+ * Forge 1.20.1 runs with SRG names: {@code renderWidget} (a vanilla method) is remapped through the refmap, while
+ * GenViewer's own {@code <init>} and {@code setInfo} are not obfuscated, hence {@code remap = false} on those two.
  */
 @Mixin(PreviewPane.class)
 public abstract class PreviewPaneMixin {
@@ -55,7 +63,7 @@ public abstract class PreviewPaneMixin {
             return;
         }
         AbstractWidget self = (AbstractWidget) (Object) this;
-        PlayerMarker.draw(graphics, mc.font, mc.player, partialTick, self.getX(), self.getY(), self.getWidth(),
-            info.x0(), info.y0(), info.previewSizeGrids() * GENVIEWERMARKER$BLOCKS_PER_GRID);
+        MarkerRenderer.draw(graphics, mc, mc.player, partialTick, new MarkerRenderer.MapArea(self.getX(), self.getY(),
+            self.getWidth(), info.x0(), info.y0(), info.previewSizeGrids() * GENVIEWERMARKER$BLOCKS_PER_GRID));
     }
 }
