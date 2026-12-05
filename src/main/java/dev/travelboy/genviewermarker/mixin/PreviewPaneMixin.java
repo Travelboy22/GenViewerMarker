@@ -6,7 +6,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import dev.travelboy.genviewermarker.PlayerMarker;
+import dev.travelboy.genviewermarker.MarkerRenderer;
 import io.github.notenoughmail.tfcgenviewer.api.ColorTooltips;
 import io.github.notenoughmail.tfcgenviewer.api.scale.IScale;
 import io.github.notenoughmail.tfcgenviewer.client.screen.ViewWorldScreen;
@@ -19,7 +19,12 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 
 /**
- * Adds the player's marker to GenViewer's preview pane.
+ * Hooks {@link MarkerRenderer} into GenViewer's preview pane, the widget that shows the map image.
+ * <p>
+ * GenViewer has no API for drawing on the map, so this mixin keeps what the renderer needs: which blocks the current
+ * image covers ({@code updateImage} gives the top left block, the scale and the size; {@code alterState} means the
+ * image is gone because a new one is being drawn or it failed) and draws after the pane itself in
+ * {@code renderWidget}. The hover tooltip GenViewer queues there is deferred, so it still draws on top.
  * <p>
  * The in-game viewer ({@link ViewWorldScreen}) always previews the level the player was in when it
  * opened, so the pane remembers that dimension when it is created and draws only while the player
@@ -64,7 +69,7 @@ public abstract class PreviewPaneMixin {
             return;
         }
         AbstractWidget self = (AbstractWidget) (Object) this;
-        PlayerMarker.draw(graphics, mc.font, mc.player, partialTick, self.getX(), self.getY(), self.getWidth(),
-            genviewermarker$x0, genviewermarker$z0, genviewermarker$sizeInBlocks);
+        MarkerRenderer.draw(graphics, mc, mc.player, partialTick, new MarkerRenderer.MapArea(self.getX(), self.getY(),
+            self.getWidth(), genviewermarker$x0, genviewermarker$z0, genviewermarker$sizeInBlocks));
     }
 }
