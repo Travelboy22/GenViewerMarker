@@ -9,6 +9,14 @@ base.archivesName = mod_id
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
+sourceSets {
+    // Dev-only helpers (a /gvmopen client command for the test bridge); never part of the mod jar.
+    dev {
+        compileClasspath += main.compileClasspath + main.output
+        runtimeClasspath += main.runtimeClasspath + main.output
+    }
+}
+
 repositories {
     exclusiveContent {
         forRepository { maven { name = 'Modrinth'; url = 'https://api.modrinth.com/maven' } }
@@ -24,13 +32,16 @@ dependencies {
     compileOnly "maven.modrinth:terrafirmacraft:${tfc_version}"
     runtimeOnly "maven.modrinth:terrafirmacraft:${tfc_version}"
     runtimeOnly "maven.modrinth:patchouli:${patchouli_version}"
+    devCompileOnly files(genviewer_jar)
+    devCompileOnly "maven.modrinth:terrafirmacraft:${tfc_version}"
 }
 
 neoForge {
     version = project.neo_version
+    addModdingDependenciesTo sourceSets.dev
 
     runs {
-        client { client() }
+        client { client(); sourceSet = sourceSets.dev }
         server { server(); programArgument '--nogui'; gameDirectory = project.file('run-server') }
         configureEach { logLevel = org.slf4j.event.Level.INFO }
     }
@@ -38,6 +49,9 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet sourceSets.main
+        }
+        genviewermarker_dev {
+            sourceSet sourceSets.dev
         }
     }
 }

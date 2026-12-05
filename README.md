@@ -20,5 +20,9 @@ Client only: servers do not need it, and clients with or without it can join any
 `gradlew build`. The jar lands in `build/libs`. `libs/tfcgenviewer-1.21.1-2.1.2.jar` is TFC GenViewer by
 NotEnoughMail (MIT licence), used to compile against and in the dev runs only; it is not bundled.
 
+The `dev` source set (dev runs only, never in the jar) adds two client commands for testing through the test
+bridge, which cannot hold GenViewer's open key: `/gvmopen` opens the viewer, and `/gvmpeek <dx> <dz>` moves the
+player on the client only, to check the marker away from the map centre.
+
 ## License
 MIT, Travelboy22

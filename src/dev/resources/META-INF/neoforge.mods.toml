@@ -1,0 +1,9 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="genviewermarker_dev"
+version="1.0.0"
+displayName="GenViewer Marker dev tools"
+description='''Dev runs only.'''
