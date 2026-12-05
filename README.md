@@ -26,3 +26,8 @@ player on the client only, to check the marker away from the map centre.
 
 ## License
 MIT, Travelboy22
+
+## Servers
+On a dedicated server, TFC GenViewer itself refuses the viewer to every player until an operator allows it, for
+example with `/tfcgenviewer disable_permissions` (or per visualizer with its other `/tfcgenviewer` commands). In
+single player it is always allowed. This add-on adds no permissions of its own.
