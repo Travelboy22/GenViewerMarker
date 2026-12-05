@@ -1,0 +1,36 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+
+[[mods]]
+modId="genviewermarker"
+version="${mod_version}"
+displayName="GenViewer Marker"
+authors="Travelboy22"
+description='''Shows where you are on the TFC GenViewer world viewer: an arrow at your position that points the way you face, and your coordinates in the corner of the map. Client only; servers do not need it.'''
+# Client only: lets clients with or without it join any server
+displayTest="IGNORE_ALL_VERSION"
+
+[[mixins]]
+config="genviewermarker.mixins.json"
+
+[[dependencies.genviewermarker]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.0,)"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.genviewermarker]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="CLIENT"
+
+[[dependencies.genviewermarker]]
+modId="tfcgenviewer"
+type="required"
+versionRange="[2.1.2,)"
+ordering="AFTER"
+side="CLIENT"

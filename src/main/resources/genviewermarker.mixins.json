@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.travelboy.genviewermarker.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "PreviewPaneMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
