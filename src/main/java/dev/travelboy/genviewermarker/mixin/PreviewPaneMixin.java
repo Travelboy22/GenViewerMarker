@@ -29,6 +29,9 @@ import net.minecraft.world.level.Level;
  * The in-game viewer ({@link ViewWorldScreen}) always previews the level the player was in when it
  * opened, so the pane remembers that dimension when it is created and draws only while the player
  * is still there. The world-creation preview is made with no level loaded, so it never gets a marker.
+ * <p>
+ * {@code remap = false}: NeoForge 1.21.1 runs with Mojang's names, so neither GenViewer's nor vanilla's method names
+ * need a refmap. (The 1.20.1 Forge branch does need one, for {@code renderWidget}.)
  */
 @Mixin(value = PreviewPane.class, remap = false)
 public abstract class PreviewPaneMixin {
