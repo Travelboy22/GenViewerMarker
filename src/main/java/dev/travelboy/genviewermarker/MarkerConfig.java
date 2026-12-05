@@ -1,6 +1,10 @@
 package dev.travelboy.genviewermarker;
 
+import java.util.Locale;
 import java.util.regex.Pattern;
+
+import net.minecraft.network.chat.Component;
+import net.neoforged.neoforge.common.TranslatableEnum;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
@@ -13,13 +17,39 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class MarkerConfig {
     /** What the marker looks like: an arrow turned the way you face, or a round dot. */
-    public enum Style { ARROW, DOT }
+    public enum Style implements TranslatableEnum {
+        ARROW, DOT;
+
+        @Override
+        public Component getTranslatedName() {
+            return displayName("style", this);
+        }
+    }
 
     /** What happens when you are outside the area the map shows. */
-    public enum OffMap { HIDE, PIN_TO_EDGE }
+    public enum OffMap implements TranslatableEnum {
+        HIDE, PIN_TO_EDGE;
+
+        @Override
+        public Component getTranslatedName() {
+            return displayName("off_map", this);
+        }
+    }
 
     /** Which corner of the map the text label sits in. */
-    public enum Corner { TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT }
+    public enum Corner implements TranslatableEnum {
+        TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT;
+
+        @Override
+        public Component getTranslatedName() {
+            return displayName("corner", this);
+        }
+    }
+
+    /** The config screen's button text for an enum value, such as "Pin to Edge" (the file keeps PIN_TO_EDGE). */
+    private static Component displayName(String option, Enum<?> value) {
+        return Component.translatable("genviewermarker.configuration." + option + "." + value.name().toLowerCase(Locale.ROOT));
+    }
 
     private static final Pattern COLOR = Pattern.compile("#?([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})");
 
@@ -57,8 +87,8 @@ public final class MarkerConfig {
             .define("showMarker", true);
         STYLE = b.comment("ARROW points the way you face; DOT is a plain round dot. Default: ARROW")
             .defineEnum("style", Style.ARROW);
-        SCALE = b.comment("Size of the marker (and of the spawn and player markers). 1.0 is about 15 GUI pixels long. Range: 0.5 to 3.0. Default: 1.0")
-            .defineInRange("scale", 1.0, 0.5, 3.0);
+        SCALE = b.comment("Size of the marker (and of the spawn and player markers). 1.0 is about 15 GUI pixels long. Range: 0.5 to 4.0. Default: 1.5")
+            .defineInRange("scale", 1.5, 0.5, 4.0);
         FILL_COLOR = b.comment("Fill colour, #RRGGBB or #AARRGGBB. Default: #FFFFFF (white)")
             .define("fillColor", "#FFFFFF", MarkerConfig::isColor);
         OUTLINE_COLOR = b.comment("Outline colour, #RRGGBB or #AARRGGBB. Use #00000000 for no outline. Default: #000000 (black)")

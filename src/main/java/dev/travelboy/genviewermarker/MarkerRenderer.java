@@ -31,7 +31,7 @@ import net.minecraft.world.level.Level;
 public final class MarkerRenderer {
     /** Arrow pointing up (north on the map), centred on the position: tip, left, notch, right. */
     private static final float[] ARROW = {0, -6, -4.5f, 5, 0, 2, 4.5f, 5};
-    private static final float[] ARROW_OUTLINE = {0, -8.5f, -6.3f, 6.6f, 0, 3.2f, 6.3f, 6.6f};
+    private static final float[] ARROW_OUTLINE = {0, -9.2f, -7.2f, 7.2f, 0, 4.0f, 7.2f, 7.2f};
     private static final float DOT_RADIUS = 4.5f;
     private static final float SPAWN_RADIUS = 4.5f;
     private static final float PLAYER_RADIUS = 2.5f;
@@ -110,7 +110,7 @@ public final class MarkerRenderer {
             }
         } else if (MarkerConfig.OFF_MAP.get() == MarkerConfig.OffMap.PIN_TO_EDGE) {
             // Walk from the map's centre towards the player and stop just inside the edge; the arrow then points
-            // along that line, towards the player. Faded, so it does not read as "you are here".
+            // along that line, towards the player. Slightly faded, so it does not read as "you are here".
             float cx = map.left() + map.size() / 2f;
             float cy = map.top() + map.size() / 2f;
             float dx = sx - cx;
@@ -118,7 +118,7 @@ public final class MarkerRenderer {
             float half = map.size() / 2f - PIN_MARGIN * scale;
             float t = half / Math.max(Math.abs(dx), Math.abs(dy));
             float angle = (float) Math.toDegrees(Math.atan2(dx, -dy));
-            arrow(graphics, cx + dx * t, cy + dy * t, angle, scale, halfAlpha(fill), halfAlpha(outline));
+            arrow(graphics, cx + dx * t, cy + dy * t, angle, scale, faded(fill), faded(outline));
         }
     }
 
@@ -244,7 +244,9 @@ public final class MarkerRenderer {
         buffer.addVertex(matrix, x, y, 0).setColor(argb);
     }
 
-    private static int halfAlpha(int argb) {
-        return ((argb >>> 25) << 24) | (argb & 0xFFFFFF);
+    /** The colour at 70% of its opacity, for the pinned off-map arrow. */
+    private static int faded(int argb) {
+        int alpha = (argb >>> 24) * 7 / 10;
+        return (alpha << 24) | (argb & 0xFFFFFF);
     }
 }

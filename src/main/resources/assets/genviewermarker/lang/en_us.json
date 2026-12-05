@@ -33,5 +33,13 @@
   "genviewermarker.configuration.otherPlayers": "Other Players",
   "genviewermarker.configuration.showOtherPlayers": "Show Other Players",
   "genviewermarker.configuration.showNames": "Show Names",
-  "genviewermarker.configuration.color": "Dot Colour"
+  "genviewermarker.configuration.color": "Dot Colour",
+  "genviewermarker.configuration.style.arrow": "Arrow",
+  "genviewermarker.configuration.style.dot": "Dot",
+  "genviewermarker.configuration.off_map.hide": "Hide",
+  "genviewermarker.configuration.off_map.pin_to_edge": "Pin to Edge",
+  "genviewermarker.configuration.corner.top_left": "Top Left",
+  "genviewermarker.configuration.corner.top_right": "Top Right",
+  "genviewermarker.configuration.corner.bottom_left": "Bottom Left",
+  "genviewermarker.configuration.corner.bottom_right": "Bottom Right"
 }
